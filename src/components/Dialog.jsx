@@ -17,9 +17,16 @@ export default function Dialog({ title, onClose, children, footer }) {
   }, [onClose])
 
   useEffect(() => {
-    const first = panelRef.current && panelRef.current.querySelector('input, select, button')
-    if (first) first.focus()
-  }, [])
+  const previousFocus = document.activeElement
+
+  const first = panelRef.current && panelRef.current.querySelector('input, select, button')
+  if (first) first.focus()
+
+  return () => {
+    console.log('Restoring focus:', previousFocus)
+    previousFocus?.focus()
+  }
+}, [])
 
   return (
     <div className="dialog-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
